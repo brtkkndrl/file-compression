@@ -37,10 +37,8 @@ namespace oddcod
             }
             return slice.getByte();
         }
-        bool eof()
-        {
-            return m_byteSlice.size() == 0;
-        }
+
+        virtual bool eof() = 0;
 
         virtual void resetToBegin() = 0;
 
@@ -75,6 +73,11 @@ namespace oddcod
             m_byteSlice.reset();
             m_stream.clear();
             m_stream.seekg(0, std::ios_base::beg);
+        };
+
+        bool eof() override
+        {
+           return (m_stream.peek() == std::istream::traits_type::eof()) && m_byteSlice.size() == 0; 
         };
 
     protected:

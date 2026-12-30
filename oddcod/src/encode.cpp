@@ -19,6 +19,15 @@ namespace oddcod
 
     auto byteFreqArr = findByteFrequencies(bitIstream);
 
+    // write orignal size to the first 8 bytes
+    uint64_t originalSize = 0;
+    for(const auto &bf : byteFreqArr){
+      originalSize += bf.freq;
+    }
+    for(auto i = 0; i < 8; i++){
+      bitOstream->write(static_cast<word_t>(originalSize >> (8*i)));
+    }
+
     auto tree = CodeTree(byteFreqArr);
 
     std::array<BitCode, 256> codes;

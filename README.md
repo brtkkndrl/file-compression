@@ -54,7 +54,7 @@ unit
 bash run_unit_tests.sh
 ```
 ```
-[==========] Running 6 tests from 5 test suites.
+[==========] Running 7 tests from 5 test suites.
 [----------] Global test environment set-up.
 [----------] 1 test from ByteSlice
 [ RUN      ] ByteSlice.WriteReadEqual
@@ -66,26 +66,28 @@ bash run_unit_tests.sh
 [       OK ] BitCode.WriteReadEqual (0 ms)
 [----------] 1 test from BitCode (0 ms total)
 
-[----------] 1 test from Tree
-[ RUN      ] Tree.CreateFromAllBytesValid
-[       OK ] Tree.CreateFromAllBytesValid (0 ms)
-[----------] 1 test from Tree (0 ms total)
+[----------] 1 test from CodeTree
+[ RUN      ] CodeTree.CreateFromAllBytesValid
+[       OK ] CodeTree.CreateFromAllBytesValid (0 ms)
+[----------] 1 test from CodeTree (0 ms total)
 
 [----------] 1 test from BitWriter
 [ RUN      ] BitWriter.WriteCorrectBitsBytes
 [       OK ] BitWriter.WriteCorrectBitsBytes (0 ms)
 [----------] 1 test from BitWriter (0 ms total)
 
-[----------] 2 tests from BitReader
+[----------] 3 tests from BitReader
 [ RUN      ] BitReader.ReadCorrectBitsBytes
 [       OK ] BitReader.ReadCorrectBitsBytes (0 ms)
 [ RUN      ] BitReader.ReadAligned
 [       OK ] BitReader.ReadAligned (0 ms)
-[----------] 2 tests from BitReader (0 ms total)
+[ RUN      ] BitReader.ReadBitsEof
+[       OK ] BitReader.ReadBitsEof (0 ms)
+[----------] 3 tests from BitReader (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 5 test suites ran. (0 ms total)
-[  PASSED  ] 6 tests.
+[==========] 7 tests from 5 test suites ran. (0 ms total)
+[  PASSED  ] 7 tests.
 ```
 
 ## Example file compression tests run
@@ -95,15 +97,16 @@ bash run_e2e_tests.sh
 ```
 
 ```
-both/1000B_digits                      1000B    PASSED 4.94ms (deflated 56.3%)
-both/1000B_printable                   1000B    PASSED 3.86ms (deflated 6.2%)
-both/10000B_all                       10000B    PASSED 7.34ms (deflated -3.2%)
-both/22B_5unique                         21B    PASSED 4.81ms (deflated 33.33%)
-both/iliad                          1161151B    PASSED 130.41ms (deflated 40.5%)
-both/1000B_lowercase                   1000B    PASSED 7.21ms (deflated 37.5%)
-both/1B                                   1B    PASSED 5.47ms (deflated -200.0%)
-both/img/fireworks.pgm              7375889B    PASSED 667.1ms (deflated 52.88%)
-both/img/readme.txt                    2038B    PASSED 4.35ms (deflated 38.32%)
+both/1000B_digits                      1000B	PASSED 15.53ms (deflated 55.6%)
+both/1000B_lowercase                   1000B	PASSED 7.71ms (deflated 36.8%)
+both/1000B_same                        1000B	PASSED 6.35ms (deflated 86.3%)
+both/1000B_printable                   1000B	PASSED 7.07ms (deflated 5.4%)
+both/iliad                          1161151B	PASSED 287.59ms (deflated 40.5%)
+both/10000B_all                       10000B	PASSED 9.19ms (deflated -3.28%)
+both/1B                                   1B	PASSED 5.48ms (deflated -1100.0%)
+both/22B_5unique                         21B	PASSED 3.8ms (deflated 0.0%)
+both/img/readme.txt                    2038B	PASSED 3.61ms (deflated 37.93%)
+both/img/fireworks.pgm              7375889B	PASSED 1244.6ms (deflated 52.88%)
 ```
 
 ## test images: https://imagecompression.info/test_images/

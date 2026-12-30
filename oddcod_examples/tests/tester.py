@@ -28,15 +28,21 @@ class Tester:
         base_path = os.path.dirname(os.path.abspath(__file__))
         abs_dir_path = os.path.join(base_path, dir_path)
 
+        ext_code_all = 0
+
         for root, _, files in os.walk(abs_dir_path):
             for filename in files:
                 file_path = os.path.join(root, filename)
-                self.run(file_path, os.path.relpath(file_path, start=base_path))
+                ext_code = self.run(file_path, os.path.relpath(file_path, start=base_path))
+                if ext_code != 0:
+                    ext_code_all = ext_code
 
         if os.path.exists(TEMP_COMPRESS_FILE_NAME):
             os.remove(TEMP_COMPRESS_FILE_NAME)
         if os.path.exists(TEMP_DECOMPRESS_FILE_NAME):
             os.remove(TEMP_DECOMPRESS_FILE_NAME)
+
+        return ext_code_all
 
 
     def run(self, file_path, test_name):
@@ -73,8 +79,8 @@ class Tester:
 
         elapsed = time.time() - start
 
-        if output != "":
-            return self.failed(file_path, 'COMPARISSON')
+        if process.returncode != 0:
+            return self.failed(file_path, 'COMPARISSON', process.returncode, stream_err)
 
         file_stats_after = os.stat(TEMP_COMPRESS_FILE_NAME)
         
@@ -84,4 +90,5 @@ class Tester:
         ))
 
 tester = Tester("../build/file-compression")
-tester.runAll("both")
+ec = tester.runAll("both")
+sys.exit(ec)

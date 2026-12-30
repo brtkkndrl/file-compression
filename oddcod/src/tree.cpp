@@ -91,7 +91,18 @@ namespace oddcod
       queue.push(nodeInternal);
     }
 
-    this->head = queue.pop();
+    CodeTreeNode *root = queue.pop();
+    // if root is the leaf, make another root
+    if (root->leaf)
+    {
+      CodeTreeNode *parent = new CodeTreeNode;
+      parent->freq = root->freq;
+      parent->leaf = false;
+      parent->left = root;
+      parent->right = NULL;
+      root = parent;
+    }
+    this->head = root;
   }
 
   void CodeTree::extractCodes(std::array<BitCode, 256> &codes)

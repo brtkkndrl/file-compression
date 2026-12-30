@@ -48,6 +48,7 @@ namespace oddcod
         }
         void flush()
         {
+            if(m_byteSlice.size() == 0) return; // don't add an empty line
             word_t byte = m_byteSlice.getByte();
             byte = byte << (BYTE_SLICE_BIT_COUNT - m_byteSlice.size());
             writeFullWord(byte);

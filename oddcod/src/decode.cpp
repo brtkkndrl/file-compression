@@ -6,6 +6,11 @@ namespace oddcod
 {
   static Result huffman_decode(std::shared_ptr<BitReader> bitIstream, std::shared_ptr<AlignedWriter> outStream)
   {
+    // read original size, first 8 bytes
+    uint64_t remainingBytes = 0;
+    for (int i = 0; i < 8; i++)
+      remainingBytes |= static_cast<uint64_t>(bitIstream->readByte()) << (8 * i);
+
     // read 2 bytes -> unique bytes count
     unsigned char bytes[2];
     bytes[0] = bitIstream->readByte(); // TODO possible error/ might file be too small
@@ -22,7 +27,7 @@ namespace oddcod
     tree.extractCodes(codes);
 
     tree.ptrReset();
-    while (!bitIstream->eof())
+    while (remainingBytes > 0)
     {
       bool bit = bitIstream->readBit();
 
@@ -40,6 +45,7 @@ namespace oddcod
         auto byte = tree.ptrReadByte();
         outStream->write(&byte, 1);
         tree.ptrReset();
+        remainingBytes--;
       }
     }
     return Result::OK;

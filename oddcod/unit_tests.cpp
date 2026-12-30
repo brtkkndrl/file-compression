@@ -69,7 +69,7 @@ TEST(CodeTree, CreateFromAllBytesValid)
     //---ASSERT
     for (int i = 0; i < 256; i++)
     {
-        assert(codes[i].size() > 0);
+        EXPECT_GT(codes[i].size(), 0);
     }
 }
 
@@ -93,7 +93,8 @@ TEST(BitWriter, WriteCorrectBitsBytes)
     bitOstream.write(false);
     //---ASSERT
     // 10011101(9D) 10000110(86)
-    auto bytes = stream.str().c_str();
+    const auto s = stream.str();
+    auto bytes = s.c_str();
     EXPECT_EQ((unsigned char)bytes[0], (unsigned char)'\x9D');
     EXPECT_EQ((unsigned char)bytes[1], (unsigned char)'\x86');
 }
@@ -131,6 +132,24 @@ TEST(BitReader, ReadAligned)
     EXPECT_EQ(bitIstream.readWord(), 0x9D);
     EXPECT_FALSE(bitIstream.eof());
     EXPECT_EQ(bitIstream.readWord(), 0x86);
+    EXPECT_TRUE(bitIstream.eof());
+}
+
+
+TEST(BitReader, ReadBitsEof)
+{
+    //---ARRANGE
+    std::istringstream stream("\x9D\x86"); // 10011101(9D) 10000110(86)
+    auto bitIstream = StreamBitReader(stream);
+    //---ACT & ASSERT
+    EXPECT_FALSE(bitIstream.eof());
+    for(int i = 0; i < 8; i++){
+        bitIstream.readBit();
+    }
+    EXPECT_FALSE(bitIstream.eof());
+    for(int i = 0; i < 8; i++){
+        bitIstream.readBit();
+    }
     EXPECT_TRUE(bitIstream.eof());
 }
 
