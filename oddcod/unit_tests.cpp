@@ -69,7 +69,7 @@ TEST(CodeTree, CreateFromAllBytesValid)
     //---ASSERT
     for (int i = 0; i < 256; i++)
     {
-        assert(codes[i].size() > 0);
+        EXPECT_GT(codes[i].size(), 0);
     }
 }
 
@@ -93,7 +93,8 @@ TEST(BitWriter, WriteCorrectBitsBytes)
     bitOstream.write(false);
     //---ASSERT
     // 10011101(9D) 10000110(86)
-    auto bytes = stream.str().c_str();
+    const auto s = stream.str();
+    auto bytes = s.c_str();
     EXPECT_EQ((unsigned char)bytes[0], (unsigned char)'\x9D');
     EXPECT_EQ((unsigned char)bytes[1], (unsigned char)'\x86');
 }
