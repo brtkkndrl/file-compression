@@ -17,6 +17,7 @@ namespace oddcod
         BitReader() : m_byteSlice() {};
         bool readBit()
         {
+
             if (m_byteSlice.size() == 0)
             {
                 readFullWord();

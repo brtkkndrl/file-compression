@@ -135,6 +135,24 @@ TEST(BitReader, ReadAligned)
     EXPECT_TRUE(bitIstream.eof());
 }
 
+
+TEST(BitReader, ReadBitsEof)
+{
+    //---ARRANGE
+    std::istringstream stream("\x9D\x86"); // 10011101(9D) 10000110(86)
+    auto bitIstream = StreamBitReader(stream);
+    //---ACT & ASSERT
+    EXPECT_FALSE(bitIstream.eof());
+    for(int i = 0; i < 8; i++){
+        bitIstream.readBit();
+    }
+    EXPECT_FALSE(bitIstream.eof());
+    for(int i = 0; i < 8; i++){
+        bitIstream.readBit();
+    }
+    EXPECT_TRUE(bitIstream.eof());
+}
+
 int main(int argc, char **argv)
 {
     ::testing::InitGoogleTest(&argc, argv);
